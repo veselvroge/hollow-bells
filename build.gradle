@@ -1,0 +1,11 @@
+plugins {
+    id 'com.android.application' version '9.5.3' apply false
+}
+
+ext.gdxVersion = '1.12.1'
+
+subprojects {
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+}

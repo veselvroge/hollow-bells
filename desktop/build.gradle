@@ -1,0 +1,23 @@
+plugins {
+    id 'application'
+}
+
+application {
+    mainClass = 'campus.bells.desktop.DesktopLauncher'
+}
+
+dependencies {
+    implementation project(':games')
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    runtimeOnly "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+    runtimeOnly "com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-desktop"
+    runtimeOnly "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
+}
+
+sourceSets.main.resources.srcDir rootProject.file('assets')
+
+tasks.named('run', JavaExec) {
+    if (System.getProperty('os.name').startsWith('Mac')) {
+        jvmArgs '-XstartOnFirstThread'
+    }
+}
